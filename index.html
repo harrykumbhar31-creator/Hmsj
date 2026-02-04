@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#1a1a1a,#000);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Playfair Display',serif;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 10s linear infinite;
+  opacity:0.7;
+}
+@keyframes float{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* Glass card */
+.glass{
+  backdrop-filter:blur(15px);
+  background:linear-gradient(135deg,rgba(255,215,0,0.2),rgba(0,0,0,0.7));
+  border:1px solid rgba(255,215,0,0.4);
+  border-radius:30px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 0 50px rgba(255,215,0,0.5);
+  width:92%;
+  max-width:420px;
+  animation:beat 1s infinite;
+}
+
+/* Beat sync pulse */
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.02);}
+  100%{transform:scale(1);}
+}
+
+/* Name stroke */
+svg{width:100%;height:130px;}
+svg text{
+  fill:transparent;
+  stroke:gold;
+  stroke-width:3;
+  font-family:'Great Vibes',cursive;
+  font-size:120px;
+  stroke-dasharray:1000;
+  stroke-dashoffset:1000;
+  animation:draw 3s ease forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0;}}
+
+/* Question */
+#question{
+  margin-top:10px;
+  color:black;
+  font-size:12vw;
+  animation:reelPop 1.2s ease forwards;
+  opacity:0;
+}
+@keyframes reelPop{
+  0%{opacity:0;transform:scale(0.6) rotate(-4deg);}
+  60%{opacity:1;transform:scale(1.05);}
+  100%{opacity:1;transform:scale(1);}
+}
+
+/* Buttons */
+.buttons{
+  margin-top:20px;
+  display:flex;
+  justify-content:space-around;
+}
+button{
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+}
+
+/* YES */
+#yes{
+  background:linear-gradient(135deg,gold,#ffcc00);
+  color:black;
+  box-shadow:0 0 25px gold;
+  animation:pulseGold 2s infinite;
+}
+@keyframes pulseGold{
+  0%{box-shadow:0 0 15px gold;}
+  50%{box-shadow:0 0 35px gold;}
+  100%{box-shadow:0 0 15px gold;}
+}
+
+/* NO */
+#no{
+  background:#333;
+  color:white;
+}
+
+/* Celebration */
+#celebration{
+  display:none;
+  text-align:center;
+  animation:reelPop 1.2s ease forwards;
+}
+#celebration h1{
+  font-size:14vw;
+  color:gold;
+}
+
+/* Slideshow */
+.slideshow{
+  margin-top:20px;
+  width:100%;
+  height:220px;
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  border:3px solid gold;
+  box-shadow:0 0 30px gold;
+}
+.slide{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.slide.active{opacity:1;}
+
+/* Fireworks */
+.firework{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:gold;
+  border-radius:50%;
+  animation:explode 1.2s linear;
+}
+@keyframes explode{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(25);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Hearts -->
+<script>
+const hearts=["❤️","💖","💘","💝","💕","💞","💓"];
+for(let i=0;i<40;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(6+Math.random()*6)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="glass" id="main">
+  <svg viewBox="0 0 1200 200">
+    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle">
+      SHRADDHA
+    </text>
+  </svg>
+
+  <h1 id="question">WILL YOU BE MY VALENTINE?</h1>
+
+  <div class="buttons">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+</div>
+
+<div id="celebration">
+  <h1>I KNEW YOU LOVE ME ❤️</h1>
+
+  <div class="slideshow">
+    <!-- 🔁 Replace with your photos -->
+    <img src="photo1.jpg" class="slide active">
+    <img src="photo2.jpg" class="slide">
+    <img src="photo3.jpg" class="slide">
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="Kesariya.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* NO button escape */
+const no=document.getElementById("no");
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("touchstart",moveNo);
+function moveNo(){
+  no.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+}
+
+/* YES click */
+document.getElementById("yes").onclick=()=>{
+  document.getElementById("main").style.display="none";
+  document.getElementById("celebration").style.display="block";
+  music.play();
+
+  for(let i=0;i<20;i++){
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+  }
+};
+
+/* Slideshow */
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+  slides[index].classList.remove("active");
+  index=(index+1)%slides.length;
+  slides[index].classList.add("active");
+},3000);
+
+/* Beat sync */
+const music=document.getElementById("music");
+music.addEventListener("timeupdate",()=>{
+  if(Math.floor(music.currentTime)%2===0){
+    document.querySelector(".glass").style.transform="scale(1.03)";
+  }else{
+    document.querySelector(".glass").style.transform="scale(1)";
+  }
+});
+</script>
+
+</body>
+</html>
